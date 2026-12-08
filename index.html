@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f1">
+  <title>HiHi Career Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="HiHi home"><span class="brand-mark">h</span><span>hihi<span class="brand-light"> career</span></span></a>
+      <div class="workspace-label">YOUR WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-view="jobs"><span class="nav-icon">⌕</span>Job pipeline<span class="nav-count" id="nav-job-count">0</span></button>
+        <button class="nav-item" data-view="interviews"><span class="nav-icon">▤</span>Interview prep</button>
+        <button class="nav-item" data-view="companies"><span class="nav-icon">↗</span>Career pages</button>
+        <button class="nav-item" data-view="profile"><span class="nav-icon">◎</span>Career profile</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">⌂</span><div><strong>Your data stays here</strong><p>Saved in this browser only.</p></div></div>
+        <div class="sidebar-foot"><span class="status-dot"></span> Local workspace <span class="version">v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Career workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+        <div class="top-actions"><button class="text-button" id="export-btn">↧ Export backup</button><label class="text-button import-button">↥ Import backup<input id="import-input" type="file" accept="application/json" hidden></label><button class="avatar" title="Career profile" data-goto="profile">C</button></div>
+      </header>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+  <dialog id="job-dialog" class="modal"><form id="job-form" method="dialog">
+    <div class="modal-head"><div><div class="eyebrow">JOB TRACKER</div><h2 id="job-modal-title">Add an opportunity</h2></div><button class="icon-button" type="button" data-close="job-dialog" aria-label="Close">×</button></div>
+    <input type="hidden" name="id">
+    <div class="form-grid">
+      <label class="span-2">Job title<input name="title" required placeholder="e.g. Senior Backend Engineer"></label>
+      <label>Company<input name="company" required placeholder="Company name"></label>
+      <label>Location<input name="location" placeholder="Vancouver, BC / Remote Canada"></label>
+      <label>Source<select name="source"><option>Company career page</option><option>LinkedIn</option><option>Indeed</option><option>Referral</option><option>Recruiter</option><option>Other</option></select></label>
+      <label>Job link<input name="url" type="url" placeholder="https://..."></label>
+      <label>Posted date<input name="posted" type="date"></label>
+      <label>Fit score <span class="label-note">estimate, not an ATS score</span><input name="score" type="number" min="0" max="100" placeholder="80"></label>
+      <label>Status<select name="status"><option>Saved</option><option>Review</option><option>Preparing</option><option>Applied</option><option>Recruiter screen</option><option>Interview</option><option>Offer</option><option>Closed</option></select></label>
+      <label>Follow-up date<input name="followUp" type="date"></label>
+      <label class="span-2">Notes / key requirements<textarea name="notes" rows="3" placeholder="Must-have skills, missing keywords, next action…"></textarea></label>
+    </div>
+    <div class="modal-actions"><button class="button secondary" type="button" data-close="job-dialog">Cancel</button><button class="button primary" type="submit">Save opportunity <span>→</span></button></div>
+  </form></dialog>
+
+  <dialog id="interview-dialog" class="modal"><form id="interview-form" method="dialog">
+    <div class="modal-head"><div><div class="eyebrow">INTERVIEW PREP</div><h2>Plan your next conversation</h2></div><button class="icon-button" type="button" data-close="interview-dialog" aria-label="Close">×</button></div>
+    <input type="hidden" name="id">
+    <div class="form-grid">
+      <label class="span-2">Interview / company<input name="title" required placeholder="e.g. Technical interview — Acme"></label>
+      <label>Related opportunity<select name="jobId" id="interview-job"></select></label>
+      <label>Date and time<input name="date" type="datetime-local"></label>
+      <label>Stage<select name="stage"><option>Recruiter screen</option><option>Hiring manager</option><option>Technical</option><option>Take-home</option><option>Panel</option><option>Final</option></select></label>
+      <label>Format<input name="format" placeholder="Video / onsite / phone"></label>
+      <label class="span-2">Prep notes<textarea name="notes" rows="4" placeholder="People, likely questions, STAR stories, questions to ask…"></textarea></label>
+    </div>
+    <div class="modal-actions"><button class="button secondary" type="button" data-close="interview-dialog">Cancel</button><button class="button primary" type="submit">Save prep <span>→</span></button></div>
+  </form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
